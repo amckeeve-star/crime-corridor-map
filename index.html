@@ -142,7 +142,6 @@
   <strong>⚠ Data Limitations</strong>
   San Leandro 2026 report shows <span class="warning">0 prostitution incidents</span> Jan–Mar despite visible street activity on E 14th. This reflects reporting gaps, not absence of activity. Oakland shows 85 prostitution incidents on same corridor.<br><br>
   Oakland data has up to 90-day processing lag. Most recent incidents may be incomplete.<br><br>
-  <span style="color:#444;">Mission Bay Mobile Home Park: 14401 Best Ave, San Leandro</span>
 </div>
 
 <script>
@@ -172,8 +171,6 @@ const SL_DATA = [
   { label:'Drug Violations: 37 (Jan–Mar)', lat:37.7250, lng:-122.1560, color:'#88AA00' },
 ];
 
-// Mission Bay location
-const HOME = { lat: 37.7015, lng: -122.1890 };
 
 // Init map centered on corridor midpoint
 const map = L.map('map', {
@@ -208,15 +205,6 @@ const corrLine = L.polyline([
 }).addTo(map);
 
 corrLine.bindTooltip('International Blvd / E 14th St corridor', {sticky:true});
-
-// Mission Bay marker
-const homeIcon = L.divIcon({
-  html: '<div style="background:#00FF88;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 8px #00FF88"></div>',
-  iconSize:[14,14], iconAnchor:[7,7], className:''
-});
-L.marker([HOME.lat, HOME.lng], {icon: homeIcon})
-  .addTo(map)
-  .bindTooltip('Mission Bay Mobile Home Park — Your Location', {permanent:false});
 
 // Oakland crime markers layer
 let allMarkers = [];
